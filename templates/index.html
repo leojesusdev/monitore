@@ -136,12 +136,12 @@
           points="{% for s in semanas %}{{ s.x }},{{ s['y_' ~ chave] }} {% endfor %}"/>
         {% for s in semanas %}
         <circle cx="{{ s.x }}" cy="{{ s['y_' ~ chave] }}" r="5" fill="{{ cor }}"/>
-        <text x="{{ s.x }}" y="{{ s['y_' ~ chave] + (22 if s[chave] > 85 else -12) }}" text-anchor="middle" class="valor-txt">{{ s[chave] }}% · {{ s['n_' ~ chave] }}/{{ s.total }}</text>
+        <text x="{{ s.x }}" y="{{ s['y_' ~ chave] + (22 if s[chave] > 85 else -12) }}" text-anchor="middle" class="valor-txt">{{ s[chave] }}%</text>
         <text x="{{ s.x }}" y="205" text-anchor="middle" class="eixo-txt">{{ s.rotulo }}</text>
         {% endfor %}
       </svg>
       {% endfor %}
-      <p class="rodape">Cada ponto é o percentual <b>dentro daquela semana</b> (ex.: 1/5 = 1 de 5 publicações da semana). Os cartões acima são o total do período inteiro. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
+      <p class="rodape">Cada ponto é o percentual <b>dentro daquela semana</b>. Os cartões acima são o total do período inteiro. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
     </section>
 
     <section class="card" id="publicacoes">
