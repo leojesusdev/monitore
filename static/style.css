@@ -76,3 +76,5 @@ h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
 .linha-grafico .grade{stroke:var(--borda);stroke-width:1;stroke-dasharray:4 4;opacity:.6}
 .linha-grafico .eixo-txt{fill:var(--muted);font-size:13px}
 .linha-grafico .valor-txt{fill:var(--texto);font-size:13px;font-weight:700}
+
+.linha-grafico .media-txt{font-size:12px;font-weight:700}

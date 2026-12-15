@@ -132,6 +132,9 @@
         <text x="14" y="179" class="eixo-txt">0%</text>
         <text x="8" y="114" class="eixo-txt">50%</text>
         <text x="2" y="49" class="eixo-txt">100%</text>
+        <line x1="60" y1="{{ resumo.medias[chave].y }}" x2="580" y2="{{ resumo.medias[chave].y }}"
+              stroke="{{ cor }}" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65"/>
+        <text x="580" y="{{ resumo.medias[chave].y - 6 }}" text-anchor="end" class="media-txt" fill="{{ cor }}">cartão: {{ resumo.medias[chave].pct }}%</text>
         <polyline fill="none" stroke="{{ cor }}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
           points="{% for s in semanas %}{{ s.x }},{{ s['y_' ~ chave] }} {% endfor %}"/>
         {% for s in semanas %}
@@ -141,7 +144,7 @@
         {% endfor %}
       </svg>
       {% endfor %}
-      <p class="rodape">Cada ponto é o percentual <b>dentro daquela semana</b>. Os cartões acima são o total do período inteiro. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
+      <p class="rodape">Cada ponto é o percentual <b>dentro daquela semana</b>. A linha tracejada é o percentual do cartão, total do período inteiro; os pontos são cada semana. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
     </section>
 
     <section class="card" id="publicacoes">

@@ -181,9 +181,13 @@ def dados_monitor(monitor_id, periodo="mes"):
         sem["x"] = 60 + (520 * i / (n - 1) if n > 1 else 260)
         for chave in ("neg", "neu", "pos"):
             sem["y_" + chave] = 175 - sem[chave] * 1.3
+    medias = {}
+    for chave, total_chave in (("neg", "neg"), ("neu", "neu"), ("pos", "pos")):
+        pct = round(100 * sum(sem["n_" + chave] for sem in semanas) / max(1, sum(sem["total"] for sem in semanas)))
+        medias[chave] = {"pct": pct, "y": 175 - pct * 1.3}
     return monitor, palavras, posts, semanas, {
         "neg": neg, "neu": neu, "pos": pos, "total": total,
-        "pct_neg": pct(neg), "pct_neu": pct(neu), "pct_pos": pct(pos)}
+        "pct_neg": pct(neg), "pct_neu": pct(neu), "pct_pos": pct(pos), "medias": medias}
 
 
 @app.route("/")
