@@ -125,21 +125,6 @@ def dados_monitor(monitor_id, periodo="mes"):
         "SELECT * FROM agregados WHERE monitor_id=? ORDER BY inicio", (monitor_id,))
     posts = buscar(
         "SELECT * FROM publicacoes WHERE monitor_id=? ORDER BY publicado_em DESC", (monitor_id,))
-    if posts and periodo in ("dia", "semana"):
-        # Recorte temporal a partir da publicação mais recente da amostra.
-        from datetime import date, timedelta
-        datas = []
-        for post in posts:
-            try:
-                datas.append(date.fromisoformat(str(post["publicado_em"])[:10]))
-            except ValueError:
-                pass
-        if datas:
-            referencia = max(datas)
-            limite = referencia if periodo == "dia" else referencia - timedelta(days=6)
-            posts = [post for post in posts
-                     if str(post["publicado_em"])[:10] >= limite.isoformat()]
-            agregados = []
     if posts:
         neg = sum(1 for p in posts if p["classificacao"] == "negativo")
         neu = sum(1 for p in posts if p["classificacao"] == "neutro")
