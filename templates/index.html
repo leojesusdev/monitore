@@ -126,17 +126,17 @@
                                     ('Evolução da positividade por semana','pos','#22c55e')] %}
       <h3 class="grafico-titulo">{{ titulo }}</h3>
       <svg class="linha-grafico" viewBox="0 0 640 220" role="img" aria-label="{{ titulo }}">
-        <line x1="50" y1="180" x2="590" y2="180" class="eixo"/>
-        <line x1="50" y1="105" x2="590" y2="105" class="grade"/>
-        <line x1="50" y1="30" x2="590" y2="30" class="grade"/>
-        <text x="8" y="184" class="eixo-txt">0%</text>
-        <text x="8" y="109" class="eixo-txt">50%</text>
-        <text x="2" y="34" class="eixo-txt">100%</text>
+        <line x1="50" y1="175" x2="590" y2="175" class="eixo"/>
+        <line x1="50" y1="110" x2="590" y2="110" class="grade"/>
+        <line x1="50" y1="45" x2="590" y2="45" class="grade"/>
+        <text x="8" y="179" class="eixo-txt">0%</text>
+        <text x="8" y="114" class="eixo-txt">50%</text>
+        <text x="2" y="49" class="eixo-txt">100%</text>
         <polyline fill="none" stroke="{{ cor }}" stroke-width="3" stroke-linejoin="round"
           points="{% for s in semanas %}{{ s.x }},{{ s['y_' ~ chave] }} {% endfor %}"/>
         {% for s in semanas %}
         <circle cx="{{ s.x }}" cy="{{ s['y_' ~ chave] }}" r="5" fill="{{ cor }}"/>
-        <text x="{{ s.x }}" y="{{ s['y_' ~ chave] - 12 }}" text-anchor="middle" class="valor-txt">{{ s[chave] }}% · {{ s['n_' ~ chave] }}/{{ s.total }}</text>
+        <text x="{{ s.x }}" y="{{ s['y_' ~ chave] + (22 if s[chave] > 85 else -12) }}" text-anchor="middle" class="valor-txt">{{ s[chave] }}% · {{ s['n_' ~ chave] }}/{{ s.total }}</text>
         <text x="{{ s.x }}" y="205" text-anchor="middle" class="eixo-txt">{{ s.rotulo }}</text>
         {% endfor %}
       </svg>
