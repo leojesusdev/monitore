@@ -10,10 +10,8 @@
 <body>
 <header class="topo">
   <div class="logo">🔍 Moni<span>tore</span></div>
-  <div class="temas">
-    <button type="button" onclick="tema('claro')">☀️ Claro</button>
-    <button type="button" onclick="tema('escuro')">🌙 Escuro</button>
-  </div>
+  <button class="tema-icone" type="button" id="tema-icone" onclick="alternarTema()"
+          aria-label="Alternar tema claro e escuro" title="Alternar tema">☀️</button>
 </header>
 
 <main class="grade">
@@ -78,11 +76,6 @@
           <p class="sub">Período: {{ {"dia": "dia mais recente da amostra", "semana": "últimos 7 dias da amostra", "mes": "últimos 30 dias da amostra"}[periodo] }} · amostra de {{ resumo.total }} publicações</p>
           <p class="sub">Filtro por tema: {{ palavras|join(', ') if palavras else 'nenhum — todos os temas' }}</p>
         </div>
-        <nav class="abas">
-          <a class="{{ 'on' if periodo == 'dia' }}" href="{{ url_for('index', monitor=monitor.id, periodo='dia') }}">Dia</a>
-          <a class="{{ 'on' if periodo == 'semana' }}" href="{{ url_for('index', monitor=monitor.id, periodo='semana') }}">Semana</a>
-          <a class="{{ 'on' if periodo == 'mes' }}" href="{{ url_for('index', monitor=monitor.id, periodo='mes') }}">Mês</a>
-        </nav>
       </div>
 
       {% if resumo.total == 0 and not cancelado %}
@@ -179,7 +172,9 @@
 </main>
 
 <script>
-function tema(t){document.documentElement.dataset.tema=t;localStorage.setItem('tema',t);}
+function tema(t){document.documentElement.dataset.tema=t;localStorage.setItem('tema',t);
+  document.getElementById('tema-icone').textContent = t==='claro' ? '🌙' : '☀️';}
+function alternarTema(){tema(document.documentElement.dataset.tema==='claro'?'escuro':'claro');}
 tema(localStorage.getItem('tema')||'escuro');
 </script>
 </body>

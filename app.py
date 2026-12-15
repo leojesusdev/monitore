@@ -206,9 +206,10 @@ def index():
         return render_template("onboarding.html")
     padrao = next((m["id"] for m in monitores if m.get("favorito")), monitores[0]["id"])
     monitor_id = request.args.get("monitor", padrao, type=int)
-    periodo = request.args.get("periodo", "mes")
+    periodo = request.args.get("periodo")
     if periodo not in ("dia", "semana", "mes"):
-        periodo = "mes"
+        escolhido = next((m for m in monitores if m["id"] == monitor_id), None)
+        periodo = escolhido["periodo"] if escolhido and escolhido["periodo"] in ("dia", "semana", "mes") else "mes"
     monitor, palavras, posts, semanas, resumo = dados_monitor(monitor_id, periodo)
     filtro = request.args.get("sentimento", "")
     posts_filtrados = [p for p in posts if not filtro or p["classificacao"] == filtro]
