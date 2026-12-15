@@ -135,6 +135,21 @@ def dados_monitor(monitor_id):
         pos = sum(a["positivos"] for a in agregados)
     total = neg + neu + pos
     pct = lambda v: round(v * 100 / total) if total else 0
+    if posts and not agregados:
+        # Agrupa as publicações detalhadas por semana para os gráficos.
+        from collections import OrderedDict
+        from datetime import date, timedelta
+        grupos = OrderedDict()
+        for post in sorted(posts, key=lambda x: x["publicado_em"] or ""):
+            try:
+                d = date.fromisoformat(str(post["publicado_em"])[:10])
+            except ValueError:
+                continue
+            inicio = d - timedelta(days=d.weekday())
+            g = grupos.setdefault(inicio, {"negativos": 0, "neutros": 0, "positivos": 0})
+            g[{"negativo": "negativos", "neutro": "neutros",
+               "positivo": "positivos"}[post["classificacao"]]] += 1
+        agregados = [{"inicio": i.isoformat(), **g} for i, g in grupos.items()]
     semanas = []
     for a in agregados:
         t = a["negativos"] + a["neutros"] + a["positivos"]
