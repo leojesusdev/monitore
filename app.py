@@ -176,6 +176,11 @@ def dados_monitor(monitor_id, periodo="mes"):
             "n_neg": a["negativos"], "n_neu": a["neutros"],
             "n_pos": a["positivos"], "total": t,
         })
+    n = len(semanas)
+    for i, sem in enumerate(semanas):
+        sem["x"] = 60 + (520 * i / (n - 1) if n > 1 else 260)
+        for chave in ("neg", "neu", "pos"):
+            sem["y_" + chave] = 175 - sem[chave] * 1.3
     return monitor, palavras, posts, semanas, {
         "neg": neg, "neu": neu, "pos": pos, "total": total,
         "pct_neg": pct(neg), "pct_neu": pct(neu), "pct_pos": pct(pos)}
