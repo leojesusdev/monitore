@@ -71,13 +71,13 @@
       <div class="cabeca">
         <div>
           <h1>{{ monitor.nome }}</h1>
-          <p class="sub">Dia anterior fechado · amostra de {{ resumo.total }} publicações</p>
+          <p class="sub">Período: {{ {"dia": "dia mais recente da amostra", "semana": "últimos 7 dias da amostra", "mes": "últimos 30 dias da amostra"}[periodo] }} · amostra de {{ resumo.total }} publicações</p>
           <p class="sub">Filtro por tema: {{ palavras|join(', ') if palavras else 'nenhum — todos os temas' }}</p>
         </div>
         <nav class="abas">
-          <a href="{{ url_for('index', monitor=monitor.id) }}">Dia</a>
-          <a href="{{ url_for('index', monitor=monitor.id) }}">Semana</a>
-          <a class="on" href="{{ url_for('index', monitor=monitor.id) }}">Mês</a>
+          <a class="{{ 'on' if periodo == 'dia' }}" href="{{ url_for('index', monitor=monitor.id, periodo='dia') }}">Dia</a>
+          <a class="{{ 'on' if periodo == 'semana' }}" href="{{ url_for('index', monitor=monitor.id, periodo='semana') }}">Semana</a>
+          <a class="{{ 'on' if periodo == 'mes' }}" href="{{ url_for('index', monitor=monitor.id, periodo='mes') }}">Mês</a>
         </nav>
       </div>
 
@@ -100,13 +100,13 @@
       </script>
       {% endif %}
       <div class="kpis">
-        <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}#publicacoes">
+        <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo', periodo=periodo) }}#publicacoes">
           <small>🔴 Negativo</small><b>{{ resumo.pct_neg }}%</b>
           <p>{{ resumo.neg }} publicações · toque para conferir</p></a>
-        <a class="kpi neu" href="{{ url_for('index', monitor=monitor.id, sentimento='neutro') }}#publicacoes">
+        <a class="kpi neu" href="{{ url_for('index', monitor=monitor.id, sentimento='neutro', periodo=periodo) }}#publicacoes">
           <small>⚪ Neutro</small><b>{{ resumo.pct_neu }}%</b>
           <p>{{ resumo.neu }} publicações informativas</p></a>
-        <a class="kpi pos" href="{{ url_for('index', monitor=monitor.id, sentimento='positivo') }}#publicacoes">
+        <a class="kpi pos" href="{{ url_for('index', monitor=monitor.id, sentimento='positivo', periodo=periodo) }}#publicacoes">
           <small>🟢 Positivo</small><b>{{ resumo.pct_pos }}%</b>
           <p>{{ resumo.pos }} publicações favoráveis</p></a>
       </div>

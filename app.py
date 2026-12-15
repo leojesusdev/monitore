@@ -115,7 +115,7 @@ def criar_exemplo_bruno():
     return mid
 
 
-def dados_monitor(monitor_id):
+def dados_monitor(monitor_id, periodo="mes"):
     monitor = buscar_um("SELECT * FROM monitores WHERE id=?", (monitor_id,))
     if not monitor:
         abort(404)
@@ -125,6 +125,21 @@ def dados_monitor(monitor_id):
         "SELECT * FROM agregados WHERE monitor_id=? ORDER BY inicio", (monitor_id,))
     posts = buscar(
         "SELECT * FROM publicacoes WHERE monitor_id=? ORDER BY publicado_em DESC", (monitor_id,))
+    if posts and periodo in ("dia", "semana"):
+        # Recorte temporal a partir da publicação mais recente da amostra.
+        from datetime import date, timedelta
+        datas = []
+        for post in posts:
+            try:
+                datas.append(date.fromisoformat(str(post["publicado_em"])[:10]))
+            except ValueError:
+                pass
+        if datas:
+            referencia = max(datas)
+            limite = referencia if periodo == "dia" else referencia - timedelta(days=6)
+            posts = [post for post in posts
+                     if str(post["publicado_em"])[:10] >= limite.isoformat()]
+            agregados = []
     if posts:
         neg = sum(1 for p in posts if p["classificacao"] == "negativo")
         neu = sum(1 for p in posts if p["classificacao"] == "neutro")
@@ -173,12 +188,15 @@ def index():
         return render_template("onboarding.html")
     padrao = next((m["id"] for m in monitores if m.get("favorito")), monitores[0]["id"])
     monitor_id = request.args.get("monitor", padrao, type=int)
-    monitor, palavras, posts, semanas, resumo = dados_monitor(monitor_id)
+    periodo = request.args.get("periodo", "mes")
+    if periodo not in ("dia", "semana", "mes"):
+        periodo = "mes"
+    monitor, palavras, posts, semanas, resumo = dados_monitor(monitor_id, periodo)
     filtro = request.args.get("sentimento", "")
     posts_filtrados = [p for p in posts if not filtro or p["classificacao"] == filtro]
     return render_template("index.html", monitores=monitores, monitor=monitor,
                            palavras=palavras, posts=posts_filtrados, semanas=semanas,
-                           resumo=resumo, filtro=filtro)
+                           resumo=resumo, filtro=filtro, periodo=periodo)
 
 
 @app.route("/monitores", methods=["POST"])
