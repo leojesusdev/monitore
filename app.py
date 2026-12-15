@@ -220,6 +220,20 @@ def exportar_csv():
                     headers={"Content-Disposition": "attachment; filename=monitore.csv"})
 
 
+@app.route("/api/monitores")
+def listar_monitores():
+    """Lista monitores para a coleta externa saber o que pesquisar."""
+    if not COLETA_TOKEN or request.headers.get("X-Coleta-Token") != COLETA_TOKEN:
+        return {"erro": "token inválido"}, 401
+    monitores = buscar("SELECT * FROM monitores ORDER BY id")
+    for m in monitores:
+        m["filtros"] = [r["termo"] for r in buscar(
+            "SELECT termo FROM palavras_chave WHERE monitor_id=?", (m["id"],))]
+        m["publicacoes"] = buscar_um(
+            "SELECT COUNT(*) AS n FROM publicacoes WHERE monitor_id=?", (m["id"],))["n"]
+    return {"monitores": monitores}
+
+
 @app.route("/api/coletas", methods=["POST"])
 def receber_coleta():
     """Porta de entrada da coleta diária (Muse ou, no futuro, OpenRouter).

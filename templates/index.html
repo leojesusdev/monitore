@@ -81,6 +81,12 @@
         </nav>
       </div>
 
+      {% if resumo.total == 0 %}
+      <p class="rodape" style="border:1px solid var(--borda);border-radius:14px;padding:16px">
+        ⏳ <b>Coleta pendente.</b> Este monitoramento foi criado e está aguardando a primeira
+        análise. Assim que a coleta rodar, os percentuais, gráficos e publicações aparecem aqui
+        automaticamente — você não precisa digitar nada de novo.</p>
+      {% endif %}
       <div class="kpis">
         <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}">
           <small>🔴 Negativo</small><b>{{ resumo.pct_neg }}%</b>
