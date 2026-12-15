@@ -88,13 +88,13 @@
         automaticamente — você não precisa digitar nada de novo.</p>
       {% endif %}
       <div class="kpis">
-        <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}">
+        <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}#publicacoes">
           <small>🔴 Negativo</small><b>{{ resumo.pct_neg }}%</b>
           <p>{{ resumo.neg }} publicações · toque para conferir</p></a>
-        <a class="kpi neu" href="{{ url_for('index', monitor=monitor.id, sentimento='neutro') }}">
+        <a class="kpi neu" href="{{ url_for('index', monitor=monitor.id, sentimento='neutro') }}#publicacoes">
           <small>⚪ Neutro</small><b>{{ resumo.pct_neu }}%</b>
           <p>{{ resumo.neu }} publicações informativas</p></a>
-        <a class="kpi pos" href="{{ url_for('index', monitor=monitor.id, sentimento='positivo') }}">
+        <a class="kpi pos" href="{{ url_for('index', monitor=monitor.id, sentimento='positivo') }}#publicacoes">
           <small>🟢 Positivo</small><b>{{ resumo.pct_pos }}%</b>
           <p>{{ resumo.pos }} publicações favoráveis</p></a>
       </div>
@@ -106,17 +106,17 @@
       <div class="barras">
         {% for s in semanas %}
         <div class="barra-col">
-          <span class="valor">{{ s[chave] }}%</span>
+          <span class="valor">{{ s[chave] }}%<br><small>{{ s["n_" ~ chave] }}/{{ s.total }}</small></span>
           <div class="barra" style="height:{{ s[chave] * 2 }}px;background:{{ cor }}"></div>
           <span class="rotulo">{{ s.rotulo }}</span>
         </div>
         {% endfor %}
       </div>
       {% endfor %}
-      <p class="rodape">Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
+      <p class="rodape">Cada barra é o percentual <b>dentro daquela semana</b> (ex.: 1/5 = 1 de 5 publicações da semana). Os cartões acima são o total do período inteiro. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
     </section>
 
-    <section class="card">
+    <section class="card" id="publicacoes">
       <h3>Publicações para conferência{% if filtro %} · {{ filtro }}{% endif %}</h3>
       {% if posts %}
         {% for p in posts %}

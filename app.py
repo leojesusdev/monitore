@@ -158,6 +158,8 @@ def dados_monitor(monitor_id):
             "neg": round(a["negativos"] * 100 / t) if t else 0,
             "neu": round(a["neutros"] * 100 / t) if t else 0,
             "pos": round(a["positivos"] * 100 / t) if t else 0,
+            "n_neg": a["negativos"], "n_neu": a["neutros"],
+            "n_pos": a["positivos"], "total": t,
         })
     return monitor, palavras, posts, semanas, {
         "neg": neg, "neu": neu, "pos": pos, "total": total,
