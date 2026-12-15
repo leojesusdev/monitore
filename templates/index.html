@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitore</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="logo">🔍 Moni<span>tore</span></div>
+  <div class="temas">
+    <button type="button" onclick="tema('claro')">☀️ Claro</button>
+    <button type="button" onclick="tema('escuro')">🌙 Escuro</button>
+  </div>
+</header>
+
+<main class="grade">
+  <aside>
+    <section class="card">
+      <h3>Novo monitor</h3>
+      <form method="post" action="{{ url_for('criar_monitor') }}">
+        <label>Nome do personagem</label>
+        <input name="nome" required placeholder="Ex.: Bruno Reis">
+        <label>Palavras-chave da busca</label>
+        <input name="palavras" placeholder="Digite separadas por vírgula">
+        <label>Período de análise</label>
+        <div class="periodos">
+          <label><input type="radio" name="periodo" value="dia" checked> Dia</label>
+          <label><input type="radio" name="periodo" value="semana"> Semana</label>
+          <label><input type="radio" name="periodo" value="mes"> Mês</label>
+        </div>
+        <button class="criar" type="submit">+ Criar monitor</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>⭐ Meus favoritos</h3>
+      {% set favoritos = monitores|selectattr('favorito')|list %}
+      {% if favoritos %}
+        {% for m in favoritos %}
+        <a class="monitor {% if m.id == monitor.id %}ativo{% endif %}"
+           href="{{ url_for('index', monitor=m.id) }}">
+          <b>⭐ {{ m.nome }}</b><small>clique para ver os dados · período: {{ m.periodo }}</small>
+        </a>
+        {% endfor %}
+      {% else %}
+        <p class="rodape">Nenhum favorito ainda. Favorite um monitoramento para abrir
+        os dados com um clique, sem digitar os termos de novo.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h3>Monitores salvos</h3>
+      {% for m in monitores %}
+      <a class="monitor {% if m.id == monitor.id %}ativo{% endif %}"
+         href="{{ url_for('index', monitor=m.id) }}">
+        <b>{% if m.favorito %}⭐ {% endif %}{{ m.nome }}</b><small>período: {{ m.periodo }}{% if m.favorito %} · favorito{% endif %}</small>
+      </a>
+      {% endfor %}
+      <form method="post" action="{{ url_for('favoritar', monitor_id=monitor.id) }}">
+        <button class="exemplo" type="submit">{% if monitor.favorito %}⭐ Remover dos favoritos{% else %}⭐ Favoritar este monitoramento{% endif %}</button>
+      </form>
+      <p class="rodape">Ao voltar à aplicação web, clique num favorito e os dados abrem na hora, sem digitar os termos de novo.</p>
+    </section>
+  </aside>
+
+  <div>
+    <section class="card">
+      <div class="cabeca">
+        <div>
+          <h1>{{ monitor.nome }}</h1>
+          <p class="sub">Dia anterior fechado · amostra de {{ resumo.total }} publicações</p>
+          <p class="sub">Palavras-chave: {{ palavras|join(', ') }}</p>
+        </div>
+        <nav class="abas">
+          <a href="{{ url_for('index', monitor=monitor.id) }}">Dia</a>
+          <a href="{{ url_for('index', monitor=monitor.id) }}">Semana</a>
+          <a class="on" href="{{ url_for('index', monitor=monitor.id) }}">Mês</a>
+        </nav>
+      </div>
+
+      <div class="kpis">
+        <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}">
+          <small>🔴 Negativo</small><b>{{ resumo.pct_neg }}%</b>
+          <p>{{ resumo.neg }} publicações · toque para conferir</p></a>
+        <a class="kpi neu" href="{{ url_for('index', monitor=monitor.id, sentimento='neutro') }}">
+          <small>⚪ Neutro</small><b>{{ resumo.pct_neu }}%</b>
+          <p>{{ resumo.neu }} publicações informativas</p></a>
+        <a class="kpi pos" href="{{ url_for('index', monitor=monitor.id, sentimento='positivo') }}">
+          <small>🟢 Positivo</small><b>{{ resumo.pct_pos }}%</b>
+          <p>{{ resumo.pos }} publicações favoráveis</p></a>
+      </div>
+
+      {% for titulo, chave, cor in [('Evolução do tom crítico por semana','neg','#f43f5e'),
+                                    ('Evolução da neutralidade por semana','neu','#94a3b8'),
+                                    ('Evolução da positividade por semana','pos','#22c55e')] %}
+      <h3 class="grafico-titulo">{{ titulo }}</h3>
+      <div class="barras">
+        {% for s in semanas %}
+        <div class="barra-col">
+          <span class="valor">{{ s[chave] }}%</span>
+          <div class="barra" style="height:{{ s[chave] * 2 }}px;background:{{ cor }}"></div>
+          <span class="rotulo">{{ s.rotulo }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="rodape">Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
+    </section>
+
+    <section class="card">
+      <h3>Publicações para conferência{% if filtro %} · {{ filtro }}{% endif %}</h3>
+      {% if posts %}
+        {% for p in posts %}
+        <article class="post">
+          <span class="tag {{ p.classificacao }}">{{ p.classificacao|capitalize }}</span>
+          <b>@{{ p.autor }}</b>
+          <div class="meta">{{ p.publicado_em }} · tema: {{ p.tema }} · termo: “{{ p.termo_busca }}”</div>
+          <p>Motivo: {{ p.motivo }}</p>
+          <a href="{{ p.link }}" target="_blank" rel="noopener">Abrir no Instagram ↗</a>
+        </article>
+        {% endfor %}
+      {% else %}
+        <p class="rodape">Nenhuma publicação detalhada neste filtro ainda. Os percentuais acima vêm dos
+        agregados semanais já coletados; as publicações individuais entram pela coleta diária.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h3>Exportar e compartilhar</h3>
+      <div class="exportar">
+        <a href="https://wa.me/?text={{ ('Monitore — ' ~ monitor.nome ~ ': ' ~ resumo.pct_neg ~ '% negativo, ' ~ resumo.pct_neu ~ '% neutro, ' ~ resumo.pct_pos ~ '% positivo (amostra de ' ~ resumo.total ~ ' publicações).')|urlencode }}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="{{ url_for('exportar_csv', monitor=monitor.id) }}">📊 CSV/Excel</a>
+        <button type="button" onclick="navigator.share ? navigator.share({title:document.title,url:location.href}) : alert('Copie o endereço da página para compartilhar.')">↗ Compartilhar</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+function tema(t){document.documentElement.dataset.tema=t;localStorage.setItem('tema',t);}
+tema(localStorage.getItem('tema')||'escuro');
+</script>
+</body>
+</html>

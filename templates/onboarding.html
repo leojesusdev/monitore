@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitore</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="logo">🔍 Moni<span>tore</span></div>
+  <div class="temas">
+    <button type="button" onclick="tema('claro')">☀️ Claro</button>
+    <button type="button" onclick="tema('escuro')">🌙 Escuro</button>
+  </div>
+</header>
+
+<main class="onboarding">
+  <section class="card">
+    <h1>Quem você quer monitorar?</h1>
+    <p class="sub">Informe a pessoa, marca ou tema e as palavras-chave da pesquisa.
+    Isso fica salvo: nas próximas visitas você entra direto no dashboard,
+    sem digitar tudo de novo.</p>
+    <form method="post" action="{{ url_for('criar_monitor') }}">
+      <label>Quem ou o que monitorar</label>
+      <input name="nome" required placeholder="Ex.: Bruno Reis">
+      <label>Palavras-chave da busca</label>
+      <input name="palavras" placeholder="Ex.: prefeito de Salvador, UPA, transporte público">
+      <label>Período de análise</label>
+      <div class="periodos">
+        <label><input type="radio" name="periodo" value="dia" checked> Dia</label>
+        <label><input type="radio" name="periodo" value="semana"> Semana</label>
+        <label><input type="radio" name="periodo" value="mes"> Mês</label>
+      </div>
+      <button class="criar" type="submit">Começar a monitorar</button>
+    </form>
+    <form method="post" action="{{ url_for('exemplo') }}">
+      <button class="exemplo" type="submit">Ver exemplo pronto: Bruno Reis</button>
+    </form>
+  </section>
+</main>
+
+<script>
+function tema(t){document.documentElement.dataset.tema=t;localStorage.setItem('tema',t);}
+tema(localStorage.getItem('tema')||'escuro');
+</script>
+</body>
+</html>
