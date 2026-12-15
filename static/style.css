@@ -69,3 +69,9 @@ h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
 @keyframes progresso{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 
 .cancelar{display:inline-block;margin-top:12px;padding:8px 16px;border:1px solid #f43f5e;color:#f43f5e;border-radius:99px;text-decoration:none;font-weight:600}
+
+.linha-grafico{width:100%;height:auto;display:block}
+.eixo{stroke:var(--borda);stroke-width:1}
+.grade{stroke:var(--borda);stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.eixo-txt{fill:var(--muted);font-size:13px}
+.valor-txt{fill:var(--texto);font-size:13px;font-weight:700}

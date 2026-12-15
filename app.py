@@ -176,6 +176,12 @@ def dados_monitor(monitor_id, periodo="mes"):
             "n_neg": a["negativos"], "n_neu": a["neutros"],
             "n_pos": a["positivos"], "total": t,
         })
+    # Pontos dos gráficos de linha (SVG 640x220).
+    n = len(semanas)
+    for i, sem in enumerate(semanas):
+        sem["x"] = 50 + (540 * i / (n - 1) if n > 1 else 270)
+        for chave in ("neg", "neu", "pos"):
+            sem["y_" + chave] = 180 - sem[chave] * 1.5
     return monitor, palavras, posts, semanas, {
         "neg": neg, "neu": neu, "pos": pos, "total": total,
         "pct_neg": pct(neg), "pct_neu": pct(neu), "pct_pos": pct(pos)}
