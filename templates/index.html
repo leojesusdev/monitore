@@ -114,7 +114,7 @@
           <p>{{ resumo.pos }} publicações favoráveis</p></a>
       </div>
 
-      <h3 class="grafico-titulo">Evolução acumulada dos sentimentos</h3>
+      {% if semanas %}<h3 class="grafico-titulo">Evolução acumulada dos sentimentos</h3>
       <div class="legenda">
         <span><i style="background:#f43f5e"></i>Negativo</span>
         <span><i style="background:#94a3b8"></i>Neutro</span>
@@ -138,7 +138,7 @@
         {% for s in semanas %}
         <text x="{{ s.x }}" y="220" text-anchor="middle" class="eixo-txt">{{ s.rotulo }}</text>
         {% endfor %}
-      </svg>
+      </svg>{% endif %}
       <p class="rodape">Cada ponto soma as publicações <b>até aquela semana</b>; o último ponto é exatamente o percentual do cartão. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
     </section>
 
