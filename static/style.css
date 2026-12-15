@@ -83,3 +83,12 @@ h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
 .legenda i{display:inline-block;width:22px;height:4px;border-radius:99px;margin-right:7px;vertical-align:middle}
 
 .tema-icone{background:var(--card);border:1px solid var(--borda);border-radius:99px;width:46px;height:46px;font-size:21px;cursor:pointer}
+
+.novo-mobile{display:none}
+@media(max-width:900px){
+  .grade{display:flex;flex-direction:column}
+  .grade>div{order:1}
+  .grade>aside{order:2}
+  .novo-mobile{display:block;order:0;text-align:center;background:#0284c7;color:#fff;
+    text-decoration:none;font-weight:700;padding:14px;border-radius:14px}
+}
