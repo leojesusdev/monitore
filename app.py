@@ -176,6 +176,15 @@ def dados_monitor(monitor_id, periodo="mes"):
             "n_neg": a["negativos"], "n_neu": a["neutros"],
             "n_pos": a["positivos"], "total": t,
         })
+    # Gráfico acumulado: cada ponto soma até aquela semana e o último
+    # ponto é exatamente o percentual do cartão.
+    acumulado = {"neg": 0, "neu": 0, "pos": 0, "total": 0}
+    for sem in semanas:
+        for chave in ("neg", "neu", "pos"):
+            acumulado[chave] += sem["n_" + chave]
+        acumulado["total"] += sem["total"]
+        for chave in ("neg", "neu", "pos"):
+            sem[chave] = round(100 * acumulado[chave] / acumulado["total"]) if acumulado["total"] else 0
     n = len(semanas)
     for i, sem in enumerate(semanas):
         sem["x"] = 60 + (520 * i / (n - 1) if n > 1 else 260)

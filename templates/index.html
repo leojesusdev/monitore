@@ -121,13 +121,13 @@
           <p>{{ resumo.pos }} publicações favoráveis</p></a>
       </div>
 
-      <h3 class="grafico-titulo">Evolução semanal dos sentimentos</h3>
+      <h3 class="grafico-titulo">Evolução acumulada dos sentimentos</h3>
       <div class="legenda">
         <span><i style="background:#f43f5e"></i>Negativo</span>
         <span><i style="background:#94a3b8"></i>Neutro</span>
         <span><i style="background:#22c55e"></i>Positivo</span>
       </div>
-      <svg class="linha-grafico" viewBox="0 0 640 240" role="img" aria-label="Evolução semanal dos sentimentos">
+      <svg class="linha-grafico" viewBox="0 0 640 240" role="img" aria-label="Evolução acumulada dos sentimentos">
         <line x1="60" y1="190" x2="580" y2="190" class="eixo"/>
         <line x1="60" y1="125" x2="580" y2="125" class="grade"/>
         <line x1="60" y1="60" x2="580" y2="60" class="grade"/>
@@ -146,7 +146,7 @@
         <text x="{{ s.x }}" y="220" text-anchor="middle" class="eixo-txt">{{ s.rotulo }}</text>
         {% endfor %}
       </svg>
-      <p class="rodape">Cada ponto é o percentual <b>dentro daquela semana</b>. Os cartões acima são o total do período inteiro. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
+      <p class="rodape">Cada ponto soma as publicações <b>até aquela semana</b>; o último ponto é exatamente o percentual do cartão. Amostra da busca do Instagram — não é censo da rede nem pesquisa de opinião.</p>
     </section>
 
     <section class="card" id="publicacoes">
