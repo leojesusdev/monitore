@@ -67,3 +67,5 @@ h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
 .progresso{display:block;height:10px;border-radius:99px;background:var(--borda);overflow:hidden;margin:14px 0 8px}
 .progresso-barra{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#22c55e);animation:progresso 1.8s ease-in-out infinite}
 @keyframes progresso{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+
+.cancelar{display:inline-block;margin-top:12px;padding:8px 16px;border:1px solid #f43f5e;color:#f43f5e;border-radius:99px;text-decoration:none;font-weight:600}

@@ -81,14 +81,15 @@
         </nav>
       </div>
 
-      {% if resumo.total == 0 %}
+      {% if resumo.total == 0 and not cancelado %}
       <p class="rodape" style="border:1px solid var(--borda);border-radius:14px;padding:16px">
         <span class="girando">🔍</span> <b>Analisando<span class="pontos"></span></b>
         Estamos pesquisando as publicações e classificando os sentimentos.
         Esta página se atualiza sozinha assim que os dados chegarem — não precisa
         recarregar nem digitar nada de novo.
         <span class="progresso"><span class="progresso-barra"></span></span>
-        <small>Buscando postagens → classificando sentimentos → montando gráficos</small></p>
+        <small>Buscando postagens → classificando sentimentos → montando gráficos</small>
+        <br><a class="cancelar" href="{{ url_for('index', monitor=monitor.id, periodo=periodo, cancelado=1) }}">✕ Cancelar análise</a></p>
       <script>
         setInterval(async () => {
           try {
@@ -98,6 +99,11 @@
           } catch (e) {}
         }, 15000);
       </script>
+      {% endif %}
+      {% if resumo.total == 0 and cancelado %}
+      <p class="rodape" style="border:1px solid var(--borda);border-radius:14px;padding:16px">
+        ⏹ <b>Análise cancelada.</b> Nenhuma busca está rodando para este período.
+        <a href="{{ url_for('index', monitor=monitor.id, periodo=periodo) }}">▶ Retomar análise</a></p>
       {% endif %}
       <div class="kpis">
         <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo', periodo=periodo) }}#publicacoes">

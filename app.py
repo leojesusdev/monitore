@@ -196,7 +196,8 @@ def index():
     posts_filtrados = [p for p in posts if not filtro or p["classificacao"] == filtro]
     return render_template("index.html", monitores=monitores, monitor=monitor,
                            palavras=palavras, posts=posts_filtrados, semanas=semanas,
-                           resumo=resumo, filtro=filtro, periodo=periodo)
+                           resumo=resumo, filtro=filtro, periodo=periodo,
+                           cancelado=request.args.get("cancelado") == "1")
 
 
 @app.route("/monitores", methods=["POST"])
