@@ -41,3 +41,5 @@ classificação pode ser trocado pela API da OpenRouter sem mudar o dashboard.
 pip install -r requirements.txt
 python app.py
 Abra http://127.0.0.1:5000
+
+
