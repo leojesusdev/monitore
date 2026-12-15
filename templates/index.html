@@ -23,8 +23,8 @@
       <form method="post" action="{{ url_for('criar_monitor') }}">
         <label>Nome do personagem</label>
         <input name="nome" required placeholder="Ex.: Bruno Reis">
-        <label>Palavras-chave da busca</label>
-        <input name="palavras" placeholder="Digite separadas por vírgula">
+        <label>Filtro por tema (opcional)</label>
+        <input name="palavras" placeholder="Ex.: educação, polêmica — só se quiser filtrar">
         <label>Período de análise</label>
         <div class="periodos">
           <label><input type="radio" name="periodo" value="dia" checked> Dia</label>
@@ -72,7 +72,7 @@
         <div>
           <h1>{{ monitor.nome }}</h1>
           <p class="sub">Dia anterior fechado · amostra de {{ resumo.total }} publicações</p>
-          <p class="sub">Palavras-chave: {{ palavras|join(', ') }}</p>
+          <p class="sub">Filtro por tema: {{ palavras|join(', ') if palavras else 'nenhum — todos os temas' }}</p>
         </div>
         <nav class="abas">
           <a href="{{ url_for('index', monitor=monitor.id) }}">Dia</a>

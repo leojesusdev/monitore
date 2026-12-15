@@ -19,14 +19,14 @@
 <main class="onboarding">
   <section class="card">
     <h1>Quem você quer monitorar?</h1>
-    <p class="sub">Informe a pessoa, marca ou tema e as palavras-chave da pesquisa.
+    <p class="sub">Informe a pessoa, marca ou tema que você quer monitorar. As palavras-chave são só um filtro opcional por tema, para quando você quiser recortar a análise.
     Isso fica salvo: nas próximas visitas você entra direto no dashboard,
     sem digitar tudo de novo.</p>
     <form method="post" action="{{ url_for('criar_monitor') }}">
       <label>Quem ou o que monitorar</label>
       <input name="nome" required placeholder="Ex.: Bruno Reis">
-      <label>Palavras-chave da busca</label>
-      <input name="palavras" placeholder="Ex.: prefeito de Salvador, UPA, transporte público">
+      <label>Filtro por tema (opcional)</label>
+      <input name="palavras" placeholder="Ex.: educação, polêmica — só se quiser filtrar">
       <label>Período de análise</label>
       <div class="periodos">
         <label><input type="radio" name="periodo" value="dia" checked> Dia</label>
