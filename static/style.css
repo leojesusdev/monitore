@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{--fundo:#070d18;--card:#0f1b2e;--borda:#203550;--texto:#e8eef7;--muted:#9fb3c8;--campo:#0a1424}
+html[data-tema="claro"]{--fundo:#eef3f8;--card:#fff;--borda:#d3deeb;--texto:#12233a;--muted:#5b718c;--campo:#f4f8fc}
+body{margin:0;padding:28px;background:var(--fundo);color:var(--texto);font-family:system-ui,sans-serif}
+.topo{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto 24px}
+.logo{font-size:30px;font-weight:800}.logo span{color:#38bdf8}
+.temas button,.exportar a,.exportar button{background:var(--card);color:var(--texto);border:1px solid var(--borda);
+  border-radius:999px;padding:10px 18px;font-size:16px;cursor:pointer;text-decoration:none}
+.grade{display:grid;grid-template-columns:330px 1fr;gap:24px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.grade{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:22px;padding:26px;margin-bottom:24px}
+.card h3{color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:15px}
+label{display:block;color:var(--muted);margin:16px 0 8px}
+input[name=nome],input[name=palavras]{width:100%;background:var(--campo);color:var(--texto);
+  border:1px solid var(--borda);border-radius:12px;padding:14px;font-size:17px}
+.periodos{display:flex;gap:14px}.periodos label{margin:0;color:var(--texto)}
+.criar{width:100%;margin-top:20px;background:#0284c7;color:#fff;border:0;border-radius:12px;
+  padding:15px;font-size:18px;font-weight:700;cursor:pointer}
+.monitor{display:block;color:var(--texto);text-decoration:none;border:1px solid var(--borda);
+  border-radius:14px;padding:15px;margin-bottom:11px}
+.monitor b{display:block;font-size:19px}.monitor small{color:var(--muted)}
+.monitor.ativo{border-color:#38bdf8}
+.cabeca{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
+.abas a{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--campo);
+  color:var(--texto);text-decoration:none;margin-left:7px}
+.abas a.on{background:#0284c7;color:#fff;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}}
+.kpi{border-radius:20px;padding:24px;color:var(--texto);text-decoration:none;border:1px solid var(--borda)}
+.kpi b{display:block;font-size:56px;margin:7px 0}.kpi p{margin:0;color:var(--muted)}
+.kpi.neg{background:rgba(225,29,72,.16)}.kpi.pos{background:rgba(34,197,94,.14)}
+.grafico-titulo{margin-top:30px}
+.barras{display:flex;align-items:flex-end;gap:34px;min-height:230px;padding:10px 8px 0}
+.barra-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.barra{width:58px;border-radius:10px 10px 4px 4px;min-height:4px}
+.valor{font-weight:800}.rotulo{color:var(--muted);font-size:14px}
+.post{border-bottom:1px solid var(--borda);padding:16px 0;line-height:1.45}
+.post a{color:#38bdf8}.meta{color:var(--muted);font-size:14px;margin:5px 0}
+.tag{font-weight:800}.tag.negativo{color:#fb7185}.tag.positivo{color:#4ade80}.tag.neutro{color:#94a3b8}
+.exportar{display:flex;gap:10px;flex-wrap:wrap}
+.rodape{color:var(--muted);line-height:1.5}
+
+.onboarding{max-width:640px;margin:24px auto}
+.exemplo{width:100%;margin-top:14px;background:transparent;color:var(--texto);
+  border:1px solid var(--borda);border-radius:12px;padding:14px;font-size:17px;cursor:pointer}
+/* Responsividade móvel */
+@media(max-width:640px){
+  body{padding:16px}
+  .topo{flex-wrap:wrap;gap:12px}
+  .logo{font-size:26px}
+  .card{padding:20px;border-radius:18px}
+  h1{font-size:30px}
+  .kpi b{font-size:44px}
+  .barras{gap:18px;overflow-x:auto}
+  .barra{width:44px}
+  .abas a{margin:0 6px 8px 0}
+  input[name=nome],input[name=palavras]{font-size:16px}
+  .exportar a,.exportar button{flex:1;text-align:center}
+}
