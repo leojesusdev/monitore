@@ -207,6 +207,12 @@ def criar_monitor():
     termos = [t.strip() for t in request.form.get("palavras", "").replace("\n", ",").split(",") if t.strip()]
     if not nome:
         return redirect(url_for("index"))
+    # Mesmo nome e mesmos filtros: abre o monitoramento que já existe.
+    for existente in buscar("SELECT * FROM monitores WHERE lower(nome)=lower(?)", (nome,)):
+        filtros = sorted(r["termo"].lower() for r in buscar(
+            "SELECT termo FROM palavras_chave WHERE monitor_id=?", (existente["id"],)))
+        if filtros == sorted(t.lower() for t in termos):
+            return redirect(url_for("index", monitor=existente["id"], periodo=periodo))
     agora = datetime.now(timezone.utc).isoformat()
     primeiro = buscar_um("SELECT COUNT(*) AS n FROM monitores")["n"] == 0
     favorito = 1 if primeiro or request.form.get("favorito") else 0
@@ -226,6 +232,16 @@ def criar_monitor():
 def exemplo():
     mid = criar_exemplo_bruno()
     return redirect(url_for("index", monitor=mid))
+
+
+@app.route("/excluir/<int:monitor_id>", methods=["POST"])
+def excluir(monitor_id):
+    executar("DELETE FROM publicacoes WHERE monitor_id=?", (monitor_id,))
+    executar("DELETE FROM palavras_chave WHERE monitor_id=?", (monitor_id,))
+    executar("DELETE FROM agregados WHERE monitor_id=?", (monitor_id,))
+    executar("DELETE FROM coletas WHERE monitor_id=?", (monitor_id,))
+    executar("DELETE FROM monitores WHERE id=?", (monitor_id,))
+    return redirect(url_for("index"))
 
 
 @app.route("/favoritar/<int:monitor_id>", methods=["POST"])

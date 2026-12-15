@@ -59,6 +59,10 @@
         <b>{% if m.favorito %}⭐ {% endif %}{{ m.nome }}</b><small>período: {{ m.periodo }}{% if m.favorito %} · favorito{% endif %}</small>
       </a>
       {% endfor %}
+      <form method="post" action="{{ url_for('excluir', monitor_id=monitor.id) }}"
+            onsubmit="return confirm('Excluir este monitoramento e suas publicações?')">
+        <button class="exemplo" type="submit">🗑 Excluir este monitoramento</button>
+      </form>
       <form method="post" action="{{ url_for('favoritar', monitor_id=monitor.id) }}">
         <button class="exemplo" type="submit">{% if monitor.favorito %}⭐ Remover dos favoritos{% else %}⭐ Favoritar este monitoramento{% endif %}</button>
       </form>
