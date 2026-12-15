@@ -84,10 +84,13 @@ def init_db():
     ]
     for t in tabelas:
         con.execute(t)
-    try:
-        con.execute("ALTER TABLE monitores ADD COLUMN favorito INTEGER DEFAULT 0")
-    except Exception:
-        pass
+    if DATABASE_URL:
+        con.execute("ALTER TABLE monitores ADD COLUMN IF NOT EXISTS favorito INTEGER DEFAULT 0")
+    else:
+        try:
+            con.execute("ALTER TABLE monitores ADD COLUMN favorito INTEGER DEFAULT 0")
+        except Exception:
+            pass
     con.commit()
     con.close()
 
