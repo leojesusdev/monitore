@@ -83,9 +83,21 @@
 
       {% if resumo.total == 0 %}
       <p class="rodape" style="border:1px solid var(--borda);border-radius:14px;padding:16px">
-        ⏳ <b>Coleta pendente.</b> Este monitoramento foi criado e está aguardando a primeira
-        análise. Assim que a coleta rodar, os percentuais, gráficos e publicações aparecem aqui
-        automaticamente — você não precisa digitar nada de novo.</p>
+        <span class="girando">🔍</span> <b>Analisando<span class="pontos"></span></b>
+        Estamos pesquisando as publicações e classificando os sentimentos.
+        Esta página se atualiza sozinha assim que os dados chegarem — não precisa
+        recarregar nem digitar nada de novo.
+        <span class="progresso"><span class="progresso-barra"></span></span>
+        <small>Buscando postagens → classificando sentimentos → montando gráficos</small></p>
+      <script>
+        setInterval(async () => {
+          try {
+            const r = await fetch('/api/status?monitor={{ monitor.id }}');
+            const d = await r.json();
+            if (d.publicacoes > 0) location.reload();
+          } catch (e) {}
+        }, 15000);
+      </script>
       {% endif %}
       <div class="kpis">
         <a class="kpi neg" href="{{ url_for('index', monitor=monitor.id, sentimento='negativo') }}#publicacoes">

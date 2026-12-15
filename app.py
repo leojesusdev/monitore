@@ -237,6 +237,14 @@ def exportar_csv():
                     headers={"Content-Disposition": "attachment; filename=monitore.csv"})
 
 
+@app.route("/api/status")
+def status_monitor():
+    monitor_id = request.args.get("monitor", type=int)
+    total = buscar_um("SELECT COUNT(*) AS n FROM publicacoes WHERE monitor_id=?",
+                      (monitor_id,))["n"] if monitor_id else 0
+    return {"monitor": monitor_id, "publicacoes": total}
+
+
 @app.route("/api/monitores")
 def listar_monitores():
     """Lista monitores para a coleta externa saber o que pesquisar."""

@@ -58,3 +58,12 @@ h1{margin:0;font-size:40px}.sub{color:var(--muted);margin:7px 0}
   input[name=nome],input[name=palavras]{font-size:16px}
   .exportar a,.exportar button{flex:1;text-align:center}
 }
+
+.girando{display:inline-block;animation:girar 1.6s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.pontos::after{content:'';animation:pontos 1.5s steps(4) infinite}
+@keyframes pontos{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+.progresso{display:block;height:10px;border-radius:99px;background:var(--borda);overflow:hidden;margin:14px 0 8px}
+.progresso-barra{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#22c55e);animation:progresso 1.8s ease-in-out infinite}
+@keyframes progresso{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
