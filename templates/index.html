@@ -73,7 +73,7 @@
       <div class="cabeca">
         <div>
           <h1>{{ monitor.nome }}</h1>
-          <p class="sub">Período: {{ {"dia": "dia mais recente da amostra", "semana": "últimos 7 dias da amostra", "mes": "últimos 30 dias da amostra"}[periodo] }} · amostra de {{ resumo.total }} publicações</p>
+          <p class="sub">Período: {{ {"dia": "análise diária", "semana": "análise semanal", "mes": "análise mensal"}[periodo] }} · amostra de {{ resumo.total }} publicações</p>
           <p class="sub">Filtro por tema: {{ palavras|join(', ') if palavras else 'nenhum — todos os temas' }}</p>
         </div>
       </div>
